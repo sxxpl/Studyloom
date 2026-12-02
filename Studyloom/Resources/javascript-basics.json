@@ -1,0 +1,258 @@
+{
+  "version": 2,
+  "id": "javascript-basics",
+  "title": "JavaScript с нуля",
+  "summary": "От первой переменной до программы, которая принимает решения.",
+  "category": "Программирование",
+  "sections": [
+    {
+      "id": "first-steps",
+      "title": "Первые шаги",
+      "lessons": [
+        {
+          "id": "hello",
+          "title": "Первый запуск",
+          "minutes": 5,
+          "parts": [
+            {
+              "id": "console",
+              "title": "Что делает консоль",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "title": "Поговорим с консолью",
+                  "body": "Консоль показывает то, что программа хочет нам сообщить. Для первого запуска достаточно одной команды: **console.log()**."
+                },
+                {
+                  "kind": "code",
+                  "body": "console.log(\"Привет, мир!\");"
+                },
+                {
+                  "kind": "text",
+                  "body": "Текст в кавычках называется **строкой**. JavaScript прочитает её и передаст в консоль."
+                }
+              ]
+            },
+            {
+              "id": "first-output",
+              "title": "Первая команда",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "Запусти одну команду вывода и сравни результат с ожидаемой строкой."
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "hello-output",
+                    "kind": "code",
+                    "title": "Выведи приветствие",
+                    "prompt": "Напиши команду, которая выведет в консоль строку «Привет, мир!».",
+                    "language": "javascript",
+                    "starterCode": "// Твой код здесь\n",
+                    "tests": [
+                      {
+                        "input": "",
+                        "output": "Привет, мир!"
+                      }
+                    ],
+                    "hint": "Передай строку в кавычках в console.log()."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "variables",
+          "title": "Переменные и типы",
+          "minutes": 12,
+          "parts": [
+            {
+              "id": "declaration",
+              "title": "Объявляем переменную",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "title": "Имя для значения",
+                  "body": "Переменная связывает имя со значением. Это имя помогает использовать одну и ту же информацию в разных частях программы."
+                },
+                {
+                  "kind": "code",
+                  "body": "const name = \"Мира\";\nlet score = 20;\nscore = score + 1;\nconsole.log(name, score);"
+                },
+                {
+                  "kind": "text",
+                  "title": "Когда выбрать const или let",
+                  "body": "**const** подходит, если ты не будешь присваивать переменной новое значение. С **let** значение можно присвоить заново, как мы сделали со счётом."
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "choose-const",
+                    "kind": "choice",
+                    "title": "Что подойдёт для имени?",
+                    "prompt": "Игра один раз получает имя игрока. Как объявить переменную, если присваивать ей другое имя не придётся?",
+                    "options": [
+                      "let player = \"Мира\";",
+                      "const player = \"Мира\";",
+                      "const player;"
+                    ],
+                    "answer": 1,
+                    "explanation": "У const должно быть начальное значение, и затем присвоить переменной новое значение нельзя."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "types-and-bonus",
+              "title": "Числа, строки и вычисления",
+              "blocks": [
+                {
+                  "kind": "note",
+                  "title": "Кавычки меняют тип",
+                  "body": "`20` — число, а `\"20\"` — строка. С числом JavaScript выполняет арифметику. Строки он может соединить, даже если в них только цифры."
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "add-bonus",
+                    "kind": "code",
+                    "title": "Начисли бонус",
+                    "prompt": "Переменная score содержит число очков из input. Прибавь к score 5 и выведи обновлённый счёт в консоль.",
+                    "language": "javascript",
+                    "starterCode": "let score = Number(input);\n\n// Прибавь 5 к score\n\nconsole.log(score);",
+                    "tests": [
+                      {
+                        "input": "20",
+                        "output": "25"
+                      },
+                      {
+                        "input": "0",
+                        "output": "5"
+                      },
+                      {
+                        "input": "7",
+                        "output": "12"
+                      }
+                    ],
+                    "hint": "Выражение score = score + 5 сначала рассчитает сумму, затем сохранит её в score."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "program-logic",
+      "title": "Логика программы",
+      "lessons": [
+        {
+          "id": "conditions",
+          "title": "Условия",
+          "minutes": 10,
+          "parts": [
+            {
+              "id": "branches",
+              "title": "Две ветки программы",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "title": "У программы есть выбор",
+                  "body": "Когда условие в круглых скобках истинно, выполняется блок **if**. Иначе выполняется блок **else**, если он есть."
+                },
+                {
+                  "kind": "code",
+                  "body": "if (score >= 10) {\n  console.log(\"Уровень пройден\");\n} else {\n  console.log(\"Попробуй ещё раз\");\n}"
+                }
+              ]
+            },
+            {
+              "id": "boundaries",
+              "title": "Проверяем границу",
+              "blocks": [
+                {
+                  "kind": "note",
+                  "title": "Проверь границу",
+                  "body": "Выражение `score >= 10` истинно и для 10. Выражение `score > 10` требует строго больше десяти."
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "choose-condition",
+                    "kind": "choice",
+                    "title": "Ровно десять",
+                    "prompt": "Какое условие истинно при score = 10?",
+                    "options": [
+                      "score > 10",
+                      "score < 10",
+                      "score >= 10"
+                    ],
+                    "answer": 2,
+                    "explanation": "Оператор >= учитывает равенство, поэтому десяти очков достаточно."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "functions",
+          "title": "Функции",
+          "minutes": 14,
+          "parts": [
+            {
+              "id": "parameters",
+              "title": "Параметры и возвращаемое значение",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "title": "Действие, к которому можно вернуться",
+                  "body": "Функция собирает несколько команд под одним именем. Параметры дают функции исходные значения, а **return** возвращает результат."
+                },
+                {
+                  "kind": "code",
+                  "body": "function double(number) {\n  return number * 2;\n}\n\nconsole.log(double(6));"
+                }
+              ]
+            },
+            {
+              "id": "write-a-function",
+              "title": "Пишем свою функцию",
+              "blocks": [
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "make-triple",
+                    "kind": "code",
+                    "title": "Утрой число",
+                    "prompt": "Дополни тело triple так, чтобы функция возвращала аргумент, умноженный на 3.",
+                    "language": "javascript",
+                    "starterCode": "function triple(number) {\n  // Верни результат\n}\n\nconsole.log(triple(Number(input)));",
+                    "tests": [
+                      {
+                        "input": "6",
+                        "output": "18"
+                      },
+                      {
+                        "input": "0",
+                        "output": "0"
+                      },
+                      {
+                        "input": "-2",
+                        "output": "-6"
+                      }
+                    ],
+                    "hint": "Вычисли number * 3 и верни значение с помощью return."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

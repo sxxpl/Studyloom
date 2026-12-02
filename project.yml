@@ -1,0 +1,81 @@
+name: Studyloom
+options:
+  deploymentTarget:
+    macOS: "14.0"
+  developmentLanguage: ru
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  StudyloomNativeRunner:
+    type: xpc-service
+    platform: macOS
+    sources:
+      - path: NativeRunner
+        excludes:
+          - Info.plist
+          - Runner.entitlements
+      - path: RunnerShared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.studyloom.learn.runner
+        INFOPLIST_FILE: NativeRunner/Info.plist
+        CODE_SIGN_ENTITLEMENTS: NativeRunner/Runner.entitlements
+        ENABLE_DEBUG_DYLIB: NO
+  StudyloomCompilerRunner:
+    type: xpc-service
+    platform: macOS
+    sources:
+      - path: NativeRunner
+        excludes:
+          - Info.plist
+          - Runner.entitlements
+      - path: RunnerShared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.studyloom.learn.compiler
+        INFOPLIST_FILE: NativeRunner/Info.plist
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: STUDYLOOM_LOCAL_COMPILER
+        ENABLE_DEBUG_DYLIB: NO
+  Studyloom:
+    type: application
+    platform: macOS
+    entitlements:
+      path: Configuration/Studyloom.entitlements
+      properties:
+        com.apple.security.files.bookmarks.app-scope: true
+    info:
+      path: Configuration/Studyloom-Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    sources:
+      - path: Studyloom
+      - path: RunnerShared
+    dependencies:
+      - target: StudyloomNativeRunner
+        embed: true
+        codeSign: true
+      - target: StudyloomCompilerRunner
+        embed: true
+        codeSign: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.studyloom.learn
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Studyloom
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_OUTGOING_NETWORK_CONNECTIONS: YES
+        ENABLE_USER_SELECTED_FILES: readwrite
+schemes:
+  Studyloom:
+    build:
+      targets:
+        Studyloom: all
+    run:
+      config: Debug

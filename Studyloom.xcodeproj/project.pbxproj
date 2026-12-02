@@ -1,0 +1,618 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0048E15161A003D5A1281309 /* ExerciseRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66C9DEDB818753A709C5810B /* ExerciseRuntime.swift */; };
+		08F3FDDBA79710E1142E4730 /* LessonWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8621D4E15F6983FD75DA310 /* LessonWorkspace.swift */; };
+		19EA175D9F19BF5B08434ECC /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56A86D6B492FB26430ADD6EF /* Theme.swift */; };
+		1B32676528945A6A92D09F94 /* ExternalCodeRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EF414797AB0BDFD72B51327 /* ExternalCodeRunner.swift */; };
+		1B9889D1EEE24DE085059929 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3411648B17D97B22B15179C3 /* Library.swift */; };
+		27B66B0381C060A663C059CC /* NativeRunnerWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADB883550B9A4A3C5BBD723 /* NativeRunnerWire.swift */; };
+		3EB9DD4FCF2D94C1C363C49F /* JavaScriptRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56120FF966F844E79138A1B5 /* JavaScriptRunner.swift */; };
+		4613427BD3667656FC03DA49 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77D674EC6F4567F7CB88BC99 /* main.swift */; };
+		5C141D8918436FECA6232C8B /* javascript-basics.json in Resources */ = {isa = PBXBuildFile; fileRef = 50DCCEB836A1C91E4B68903E /* javascript-basics.json */; };
+		65AF450CF938F7715ACDA757 /* CourseImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40C7FAD37BDE3FFAF4B50AF3 /* CourseImage.swift */; };
+		6ABE70FAA7B6D9F6F2FB2F6F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 775D5377FC23A10D23D31219 /* Assets.xcassets */; };
+		70942DBB3EE1CB852D0CE78B /* StudyloomApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E85D9F082CEACFB02009F6B3 /* StudyloomApp.swift */; };
+		8C089516B803AE70850A29BA /* StudyloomCompilerRunner.xpc in CopyFiles */ = {isa = PBXBuildFile; fileRef = F663EB168FF8C8623001D58A /* StudyloomCompilerRunner.xpc */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		8FC44B24CD8BF7187EE947FB /* StudyloomWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FE78C02750ED63F2739E584 /* StudyloomWindow.swift */; };
+		90F848ECA4BDFCA18820048B /* course-example.json in Resources */ = {isa = PBXBuildFile; fileRef = FA53B03FD91FD18EE2663D51 /* course-example.json */; };
+		94F7046B6EFE1F4B4F8D3EA4 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77D674EC6F4567F7CB88BC99 /* main.swift */; };
+		9A828579B94259BFF9F9F9A3 /* ToolchainSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9035B3B65CB198EF44AAFEBC /* ToolchainSettings.swift */; };
+		9EE0611D2689EAF54BC8AEC2 /* swiftui-profile-course.json in Resources */ = {isa = PBXBuildFile; fileRef = 5A96D45CAD40DCF4927387CA /* swiftui-profile-course.json */; };
+		AFE2F17FC07E74D3F165B238 /* JobProcess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 176A98D28FBC267CBEBFCE63 /* JobProcess.swift */; };
+		BDF932332871BA3EC60836BD /* NativeRunnerWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADB883550B9A4A3C5BBD723 /* NativeRunnerWire.swift */; };
+		BF65489AA882BDCE88603E48 /* ToolchainDiscovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DCC79EC1485386C3C3F0F12 /* ToolchainDiscovery.swift */; };
+		C5A70CF371803832FFFEC611 /* CompilerJob.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003DBD4DEDBF754B7FA70DDF /* CompilerJob.swift */; };
+		C76B20C5911606B289C2098F /* StudyloomNativeRunner.xpc in CopyFiles */ = {isa = PBXBuildFile; fileRef = C5C521FDE82E7FC745F03F59 /* StudyloomNativeRunner.xpc */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		C839EB8FC6DCA625A5C7D7FC /* ToolchainDiscovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DCC79EC1485386C3C3F0F12 /* ToolchainDiscovery.swift */; };
+		CDF60CB7623DF253613D0D51 /* swiftui-ios.json in Resources */ = {isa = PBXBuildFile; fileRef = CFAAE086724806C1C9439418 /* swiftui-ios.json */; };
+		D2C8D8D3A5909098FBE8E918 /* CourseIssue.swift in Sources */ = {isa = PBXBuildFile; fileRef = C011A7911A14FE62148B7186 /* CourseIssue.swift */; };
+		D2F963548CDD1A122D95AD7D /* JobProcess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 176A98D28FBC267CBEBFCE63 /* JobProcess.swift */; };
+		D7FC80CB4040FC0DDF1F07C9 /* NativeRunnerWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADB883550B9A4A3C5BBD723 /* NativeRunnerWire.swift */; };
+		D893D7D6E96C9EB1F845DEBA /* ImportWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5345918FCA78C9E4DC8A3172 /* ImportWorkspace.swift */; };
+		E862A55A17416B1193691A5C /* Dashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9ED02063E5235AAB01A9A0E /* Dashboard.swift */; };
+		E9E98FD924B0CCE7E1ACAAB0 /* CourseImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 482AE860DE5BC0405CE4690D /* CourseImageView.swift */; };
+		EB2746BC7107FCF052E7C377 /* Course.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B2EE63B3DA3447CE7525741 /* Course.swift */; };
+		F66F7464AC9FD126CE91DF7F /* NativeRunnerClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7E2B3534BCB88D05F7DE6E7 /* NativeRunnerClient.swift */; };
+		FD8B03BFB38FE4684E24FF9E /* CompilerJob.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003DBD4DEDBF754B7FA70DDF /* CompilerJob.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		2BA7E9F4DB7775A4FCE86538 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CA0AB1694143C31D7C9B17AD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 75A0994B707C17ED93CAD3A7;
+			remoteInfo = StudyloomNativeRunner;
+		};
+		9C66544F0B78BE2D5B667CB6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CA0AB1694143C31D7C9B17AD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0269610CF9F07643FD2E531A;
+			remoteInfo = StudyloomCompilerRunner;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7282AA0C887BF298EEB10A35 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/XPCServices";
+			dstSubfolderSpec = 16;
+			files = (
+				C76B20C5911606B289C2098F /* StudyloomNativeRunner.xpc in CopyFiles */,
+				8C089516B803AE70850A29BA /* StudyloomCompilerRunner.xpc in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		003DBD4DEDBF754B7FA70DDF /* CompilerJob.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompilerJob.swift; sourceTree = "<group>"; };
+		176A98D28FBC267CBEBFCE63 /* JobProcess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobProcess.swift; sourceTree = "<group>"; };
+		1B2EE63B3DA3447CE7525741 /* Course.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Course.swift; sourceTree = "<group>"; };
+		3411648B17D97B22B15179C3 /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
+		40C7FAD37BDE3FFAF4B50AF3 /* CourseImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseImage.swift; sourceTree = "<group>"; };
+		482AE860DE5BC0405CE4690D /* CourseImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseImageView.swift; sourceTree = "<group>"; };
+		4FE78C02750ED63F2739E584 /* StudyloomWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyloomWindow.swift; sourceTree = "<group>"; };
+		50DCCEB836A1C91E4B68903E /* javascript-basics.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "javascript-basics.json"; sourceTree = "<group>"; };
+		5345918FCA78C9E4DC8A3172 /* ImportWorkspace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportWorkspace.swift; sourceTree = "<group>"; };
+		56120FF966F844E79138A1B5 /* JavaScriptRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JavaScriptRunner.swift; sourceTree = "<group>"; };
+		56A86D6B492FB26430ADD6EF /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		5A96D45CAD40DCF4927387CA /* swiftui-profile-course.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "swiftui-profile-course.json"; sourceTree = "<group>"; };
+		66C9DEDB818753A709C5810B /* ExerciseRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseRuntime.swift; sourceTree = "<group>"; };
+		75D68F4673D3BEB905B27128 /* Studyloom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Studyloom.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		775D5377FC23A10D23D31219 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		77D674EC6F4567F7CB88BC99 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		8DCC79EC1485386C3C3F0F12 /* ToolchainDiscovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolchainDiscovery.swift; sourceTree = "<group>"; };
+		9035B3B65CB198EF44AAFEBC /* ToolchainSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolchainSettings.swift; sourceTree = "<group>"; };
+		9EF414797AB0BDFD72B51327 /* ExternalCodeRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalCodeRunner.swift; sourceTree = "<group>"; };
+		A7E2B3534BCB88D05F7DE6E7 /* NativeRunnerClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeRunnerClient.swift; sourceTree = "<group>"; };
+		C011A7911A14FE62148B7186 /* CourseIssue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseIssue.swift; sourceTree = "<group>"; };
+		C5C521FDE82E7FC745F03F59 /* StudyloomNativeRunner.xpc */ = {isa = PBXFileReference; explicitFileType = "wrapper.xpc-service"; includeInIndex = 0; path = StudyloomNativeRunner.xpc; sourceTree = BUILT_PRODUCTS_DIR; };
+		CFAAE086724806C1C9439418 /* swiftui-ios.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "swiftui-ios.json"; sourceTree = "<group>"; };
+		E85D9F082CEACFB02009F6B3 /* StudyloomApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyloomApp.swift; sourceTree = "<group>"; };
+		F663EB168FF8C8623001D58A /* StudyloomCompilerRunner.xpc */ = {isa = PBXFileReference; explicitFileType = "wrapper.xpc-service"; includeInIndex = 0; path = StudyloomCompilerRunner.xpc; sourceTree = BUILT_PRODUCTS_DIR; };
+		F8621D4E15F6983FD75DA310 /* LessonWorkspace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonWorkspace.swift; sourceTree = "<group>"; };
+		F9ED02063E5235AAB01A9A0E /* Dashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dashboard.swift; sourceTree = "<group>"; };
+		FA53B03FD91FD18EE2663D51 /* course-example.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "course-example.json"; sourceTree = "<group>"; };
+		FADB883550B9A4A3C5BBD723 /* NativeRunnerWire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeRunnerWire.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0CB64AF06F90DE08DD9E421E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				75D68F4673D3BEB905B27128 /* Studyloom.app */,
+				F663EB168FF8C8623001D58A /* StudyloomCompilerRunner.xpc */,
+				C5C521FDE82E7FC745F03F59 /* StudyloomNativeRunner.xpc */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2B370E8298D56685BBE069F5 /* RunnerShared */ = {
+			isa = PBXGroup;
+			children = (
+				FADB883550B9A4A3C5BBD723 /* NativeRunnerWire.swift */,
+			);
+			path = RunnerShared;
+			sourceTree = "<group>";
+		};
+		57FFD38136707A4ED2E47536 /* NativeRunner */ = {
+			isa = PBXGroup;
+			children = (
+				003DBD4DEDBF754B7FA70DDF /* CompilerJob.swift */,
+				176A98D28FBC267CBEBFCE63 /* JobProcess.swift */,
+				77D674EC6F4567F7CB88BC99 /* main.swift */,
+				8DCC79EC1485386C3C3F0F12 /* ToolchainDiscovery.swift */,
+			);
+			path = NativeRunner;
+			sourceTree = "<group>";
+		};
+		A1D43272CFEE871FA766F9DD /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				FA53B03FD91FD18EE2663D51 /* course-example.json */,
+				50DCCEB836A1C91E4B68903E /* javascript-basics.json */,
+				CFAAE086724806C1C9439418 /* swiftui-ios.json */,
+				5A96D45CAD40DCF4927387CA /* swiftui-profile-course.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A6A0564967E13ABD10752965 /* Studyloom */ = {
+			isa = PBXGroup;
+			children = (
+				775D5377FC23A10D23D31219 /* Assets.xcassets */,
+				1B2EE63B3DA3447CE7525741 /* Course.swift */,
+				40C7FAD37BDE3FFAF4B50AF3 /* CourseImage.swift */,
+				482AE860DE5BC0405CE4690D /* CourseImageView.swift */,
+				C011A7911A14FE62148B7186 /* CourseIssue.swift */,
+				F9ED02063E5235AAB01A9A0E /* Dashboard.swift */,
+				66C9DEDB818753A709C5810B /* ExerciseRuntime.swift */,
+				9EF414797AB0BDFD72B51327 /* ExternalCodeRunner.swift */,
+				5345918FCA78C9E4DC8A3172 /* ImportWorkspace.swift */,
+				56120FF966F844E79138A1B5 /* JavaScriptRunner.swift */,
+				F8621D4E15F6983FD75DA310 /* LessonWorkspace.swift */,
+				3411648B17D97B22B15179C3 /* Library.swift */,
+				A7E2B3534BCB88D05F7DE6E7 /* NativeRunnerClient.swift */,
+				E85D9F082CEACFB02009F6B3 /* StudyloomApp.swift */,
+				4FE78C02750ED63F2739E584 /* StudyloomWindow.swift */,
+				56A86D6B492FB26430ADD6EF /* Theme.swift */,
+				9035B3B65CB198EF44AAFEBC /* ToolchainSettings.swift */,
+				A1D43272CFEE871FA766F9DD /* Resources */,
+			);
+			path = Studyloom;
+			sourceTree = "<group>";
+		};
+		B4D25E0015263E8D3D51E6BC = {
+			isa = PBXGroup;
+			children = (
+				57FFD38136707A4ED2E47536 /* NativeRunner */,
+				2B370E8298D56685BBE069F5 /* RunnerShared */,
+				A6A0564967E13ABD10752965 /* Studyloom */,
+				0CB64AF06F90DE08DD9E421E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0269610CF9F07643FD2E531A /* StudyloomCompilerRunner */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2B82EBF54D47BFF3CE91E799 /* Build configuration list for PBXNativeTarget "StudyloomCompilerRunner" */;
+			buildPhases = (
+				42F1C90B4EF374AB63F15F09 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = StudyloomCompilerRunner;
+			productName = StudyloomCompilerRunner;
+			productReference = F663EB168FF8C8623001D58A /* StudyloomCompilerRunner.xpc */;
+			productType = "com.apple.product-type.xpc-service";
+		};
+		75A0994B707C17ED93CAD3A7 /* StudyloomNativeRunner */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A12206492D14D7422E07C244 /* Build configuration list for PBXNativeTarget "StudyloomNativeRunner" */;
+			buildPhases = (
+				F9CF4E825589534A958F128D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = StudyloomNativeRunner;
+			productName = StudyloomNativeRunner;
+			productReference = C5C521FDE82E7FC745F03F59 /* StudyloomNativeRunner.xpc */;
+			productType = "com.apple.product-type.xpc-service";
+		};
+		F6FF7820E8B4D414405EE767 /* Studyloom */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 77484BEFE62B8B648173AE1B /* Build configuration list for PBXNativeTarget "Studyloom" */;
+			buildPhases = (
+				83E9D06842B76AE432D70CAC /* Sources */,
+				E6744DD4A71F0E6069BD41AD /* Resources */,
+				7282AA0C887BF298EEB10A35 /* CopyFiles */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5F15970ECA5D310A2EB9B3C3 /* PBXTargetDependency */,
+				7A61964F0C8E265C39F3964A /* PBXTargetDependency */,
+			);
+			name = Studyloom;
+			productName = Studyloom;
+			productReference = 75D68F4673D3BEB905B27128 /* Studyloom.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CA0AB1694143C31D7C9B17AD /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 5E297CB13EED9230820C2007 /* Build configuration list for PBXProject "Studyloom" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ru;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				ru,
+			);
+			mainGroup = B4D25E0015263E8D3D51E6BC;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F6FF7820E8B4D414405EE767 /* Studyloom */,
+				0269610CF9F07643FD2E531A /* StudyloomCompilerRunner */,
+				75A0994B707C17ED93CAD3A7 /* StudyloomNativeRunner */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E6744DD4A71F0E6069BD41AD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6ABE70FAA7B6D9F6F2FB2F6F /* Assets.xcassets in Resources */,
+				90F848ECA4BDFCA18820048B /* course-example.json in Resources */,
+				5C141D8918436FECA6232C8B /* javascript-basics.json in Resources */,
+				CDF60CB7623DF253613D0D51 /* swiftui-ios.json in Resources */,
+				9EE0611D2689EAF54BC8AEC2 /* swiftui-profile-course.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		42F1C90B4EF374AB63F15F09 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C5A70CF371803832FFFEC611 /* CompilerJob.swift in Sources */,
+				AFE2F17FC07E74D3F165B238 /* JobProcess.swift in Sources */,
+				BDF932332871BA3EC60836BD /* NativeRunnerWire.swift in Sources */,
+				BF65489AA882BDCE88603E48 /* ToolchainDiscovery.swift in Sources */,
+				4613427BD3667656FC03DA49 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		83E9D06842B76AE432D70CAC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EB2746BC7107FCF052E7C377 /* Course.swift in Sources */,
+				65AF450CF938F7715ACDA757 /* CourseImage.swift in Sources */,
+				E9E98FD924B0CCE7E1ACAAB0 /* CourseImageView.swift in Sources */,
+				D2C8D8D3A5909098FBE8E918 /* CourseIssue.swift in Sources */,
+				E862A55A17416B1193691A5C /* Dashboard.swift in Sources */,
+				0048E15161A003D5A1281309 /* ExerciseRuntime.swift in Sources */,
+				1B32676528945A6A92D09F94 /* ExternalCodeRunner.swift in Sources */,
+				D893D7D6E96C9EB1F845DEBA /* ImportWorkspace.swift in Sources */,
+				3EB9DD4FCF2D94C1C363C49F /* JavaScriptRunner.swift in Sources */,
+				08F3FDDBA79710E1142E4730 /* LessonWorkspace.swift in Sources */,
+				1B9889D1EEE24DE085059929 /* Library.swift in Sources */,
+				F66F7464AC9FD126CE91DF7F /* NativeRunnerClient.swift in Sources */,
+				D7FC80CB4040FC0DDF1F07C9 /* NativeRunnerWire.swift in Sources */,
+				70942DBB3EE1CB852D0CE78B /* StudyloomApp.swift in Sources */,
+				8FC44B24CD8BF7187EE947FB /* StudyloomWindow.swift in Sources */,
+				19EA175D9F19BF5B08434ECC /* Theme.swift in Sources */,
+				9A828579B94259BFF9F9F9A3 /* ToolchainSettings.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F9CF4E825589534A958F128D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FD8B03BFB38FE4684E24FF9E /* CompilerJob.swift in Sources */,
+				D2F963548CDD1A122D95AD7D /* JobProcess.swift in Sources */,
+				27B66B0381C060A663C059CC /* NativeRunnerWire.swift in Sources */,
+				C839EB8FC6DCA625A5C7D7FC /* ToolchainDiscovery.swift in Sources */,
+				94F7046B6EFE1F4B4F8D3EA4 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5F15970ECA5D310A2EB9B3C3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 75A0994B707C17ED93CAD3A7 /* StudyloomNativeRunner */;
+			targetProxy = 2BA7E9F4DB7775A4FCE86538 /* PBXContainerItemProxy */;
+		};
+		7A61964F0C8E265C39F3964A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0269610CF9F07643FD2E531A /* StudyloomCompilerRunner */;
+			targetProxy = 9C66544F0B78BE2D5B667CB6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1F08065889AFAEDF799438F4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = NativeRunner/Runner.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_DEBUG_DYLIB = NO;
+				INFOPLIST_FILE = NativeRunner/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.studyloom.learn.runner;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		3C1B72338EE113455213D16C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		42905271366B2B7756892AEF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_DEBUG_DYLIB = NO;
+				INFOPLIST_FILE = NativeRunner/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.studyloom.learn.compiler;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = STUDYLOOM_LOCAL_COMPILER;
+			};
+			name = Release;
+		};
+		A4211B0AA9A672EA52CA3BAB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = NativeRunner/Runner.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_DEBUG_DYLIB = NO;
+				INFOPLIST_FILE = NativeRunner/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.studyloom.learn.runner;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		C7453D6E3A27E3F1FB6EBF5F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_DEBUG_DYLIB = NO;
+				INFOPLIST_FILE = NativeRunner/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.studyloom.learn.compiler;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = STUDYLOOM_LOCAL_COMPILER;
+			};
+			name = Debug;
+		};
+		D3367F2D4C27C5B55B84794B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Configuration/Studyloom.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Configuration/Studyloom-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Studyloom;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.studyloom.learn;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		D59102A125907D4256FFED93 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Configuration/Studyloom.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Configuration/Studyloom-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Studyloom;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.studyloom.learn;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		D842EED1BBD96594633C108F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2B82EBF54D47BFF3CE91E799 /* Build configuration list for PBXNativeTarget "StudyloomCompilerRunner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C7453D6E3A27E3F1FB6EBF5F /* Debug */,
+				42905271366B2B7756892AEF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5E297CB13EED9230820C2007 /* Build configuration list for PBXProject "Studyloom" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3C1B72338EE113455213D16C /* Debug */,
+				D842EED1BBD96594633C108F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		77484BEFE62B8B648173AE1B /* Build configuration list for PBXNativeTarget "Studyloom" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D59102A125907D4256FFED93 /* Debug */,
+				D3367F2D4C27C5B55B84794B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A12206492D14D7422E07C244 /* Build configuration list for PBXNativeTarget "StudyloomNativeRunner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A4211B0AA9A672EA52CA3BAB /* Debug */,
+				1F08065889AFAEDF799438F4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = CA0AB1694143C31D7C9B17AD /* Project object */;
+}

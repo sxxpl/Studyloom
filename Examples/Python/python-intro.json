@@ -1,0 +1,85 @@
+{
+  "version": 4,
+  "id": "python-intro-local",
+  "title": "Первые программы на Python",
+  "summary": "Научись читать числа, выполнять простые вычисления и проверять код в локальном раннере.",
+  "category": "Программирование",
+  "runtimes": [
+    { "id": "python-demo", "fileExtension": "py" }
+  ],
+  "sections": [
+    {
+      "id": "basics",
+      "title": "Ввод, вычисления и вывод",
+      "lessons": [
+        {
+          "id": "numbers",
+          "title": "Работаем с числами",
+          "minutes": 8,
+          "parts": [
+            {
+              "id": "double",
+              "title": "Читаем одно число",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "title": "От ввода к результату",
+                  "body": "`input()` читает строку, а `int()` превращает её в целое число. `print()` выводит значение. При проверке Studyloom подставляет свой ввод для каждого теста, поэтому программе достаточно вывести результат."
+                },
+                {
+                  "kind": "code",
+                  "body": "n = int(input())\nprint(n + 10)"
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "double-number",
+                    "kind": "code",
+                    "title": "Удвой число",
+                    "prompt": "Прочитай одно целое число и выведи его, умножив на 2.",
+                    "runtime": "python-demo",
+                    "starterCode": "n = int(input())\nprint(n)",
+                    "tests": [
+                      { "input": "7\n", "output": "14" },
+                      { "input": "-3\n", "output": "-6" },
+                      { "input": "0\n", "output": "0" }
+                    ],
+                    "hint": "Замени `print(n)` на `print(n * 2)`."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "sum",
+              "title": "Читаем два числа",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "title": "Ввод по строкам",
+                  "body": "Каждый вызов `input()` читает одну строку. Если два числа даны на отдельных строках, прочитай их двумя вызовами и сохрани в разные переменные."
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "sum-numbers",
+                    "kind": "code",
+                    "title": "Сложи два числа",
+                    "prompt": "Прочитай два целых числа, по одному на строку, и выведи их сумму.",
+                    "runtime": "python-demo",
+                    "starterCode": "a = int(input())\nb = int(input())\nprint(a)",
+                    "tests": [
+                      { "input": "6\n8\n", "output": "14" },
+                      { "input": "-4\n4\n", "output": "0" },
+                      { "input": "-2\n-5\n", "output": "-7" }
+                    ],
+                    "hint": "Передай в `print()` выражение `a + b`."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

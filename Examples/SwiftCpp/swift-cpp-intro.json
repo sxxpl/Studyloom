@@ -1,0 +1,78 @@
+{
+  "version": 4,
+  "id": "swift-cpp-console",
+  "title": "Консольные программы на Swift и C++",
+  "summary": "Реши одну задачу на двух языках и сравни, как они читают ввод и выводят результат.",
+  "category": "Программирование",
+  "runtimes": [
+    { "id": "swift", "fileExtension": "swift" },
+    { "id": "cpp", "fileExtension": "cpp" }
+  ],
+  "sections": [
+    {
+      "id": "console",
+      "title": "Ввод и вывод",
+      "lessons": [
+        {
+          "id": "double-a-number",
+          "title": "Одна задача на двух языках",
+          "minutes": 8,
+          "parts": [
+            {
+              "id": "swift-implementation",
+              "title": "Решение на Swift",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "В Swift `readLine()` читает строку из консоли. `Int` преобразует её в целое число, а `print` выводит результат. В этом упражнении ввод всегда содержит корректное целое число."
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "double-swift",
+                    "kind": "code",
+                    "title": "Удвой число на Swift",
+                    "prompt": "Прочитай число и выведи его, умножив на 2.",
+                    "runtime": "swift",
+                    "starterCode": "let number = Int(readLine()!)!\nprint(number)\n",
+                    "tests": [
+                      { "input": "7\n", "output": "14" },
+                      { "input": "-3\n", "output": "-6" }
+                    ],
+                    "hint": "Передай в `print` выражение `number * 2`."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "cpp-implementation",
+              "title": "Решение на C++",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "В C++ `std::cin >> number` сразу читает целое число в переменную. `std::cout` выводит результат. Оба потока доступны через заголовок `iostream`."
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "double-cpp",
+                    "kind": "code",
+                    "title": "Удвой число на C++",
+                    "prompt": "Прочитай число и выведи его, умножив на 2.",
+                    "runtime": "cpp",
+                    "starterCode": "#include <iostream>\n\nint main() {\n    int number;\n    std::cin >> number;\n    std::cout << number << '\\n';\n}\n",
+                    "tests": [
+                      { "input": "7\n", "output": "14" },
+                      { "input": "-3\n", "output": "-6" }
+                    ],
+                    "hint": "Передай в `std::cout` выражение `number * 2`."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

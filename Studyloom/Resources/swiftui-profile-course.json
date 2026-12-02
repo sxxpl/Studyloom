@@ -1,0 +1,614 @@
+{
+  "version": 4,
+  "id": "swiftui-profile-settings",
+  "title": "SwiftUI: профиль и настройки",
+  "summary": "Соберите форму профиля, откройте экран настроек и сохраните предпочтение между запусками.",
+  "category": "Разработка под iOS",
+  "runtimes": [
+    { "id": "swift", "fileExtension": "swift" }
+  ],
+  "sections": [
+    {
+      "id": "profile-editing",
+      "title": "Редактируем профиль",
+      "lessons": [
+        {
+          "id": "profile-form",
+          "title": "Форма профиля",
+          "minutes": 9,
+          "parts": [
+            {
+              "id": "name-field",
+              "title": "Поле имени",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "На первом экране пользователь вводит имя и сразу видит, как оно выглядит в профиле. Храним текущее имя в `@State`. Поле ввода получает `$name`, чтобы читать и записывать одно и то же значение."
+                },
+                {
+                  "kind": "code",
+                  "title": "Ввод и предпросмотр имени",
+                  "body": "import SwiftUI\n\nstruct ProfileForm: View {\n    @State private var name = \"\"\n\n    var body: some View {\n        Form {\n            TextField(\"Имя\", text: $name)\n            Text(name.isEmpty ? \"Введите имя\" : \"Привет, \\(name)!\")\n        }\n    }\n}\n"
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "field-update",
+                    "kind": "choice",
+                    "title": "Что меняется при вводе?",
+                    "prompt": "Поле было пустым. Пользователь ввёл «Лена». Какое значение теперь хранит `name`?",
+                    "options": [
+                      "Пустую строку",
+                      "Лена",
+                      "Имя"
+                    ],
+                    "answer": 1,
+                    "explanation": "`TextField` записывает ввод в `name` через привязку `$name`. «Имя» — подсказка поля."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "name-preview",
+              "title": "Предпросмотр имени",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "Условное выражение в `Text` задаёт два текста. Для пустого имени показываем инструкцию. Для непустого подключаем имя через интерполяцию строки."
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "empty-name",
+                    "kind": "choice",
+                    "title": "Если удалить всё имя",
+                    "prompt": "Как изменится подпись, если пользователь очистит поле?",
+                    "options": [
+                      "Введите имя",
+                      "Привет, !",
+                      "Подпись пропадёт"
+                    ],
+                    "answer": 0,
+                    "explanation": "Когда `name.isEmpty` равно `true`, выражение выбирает «Введите имя»."
+                  }
+                },
+                {
+                  "kind": "note",
+                  "title": "Проверка в Xcode",
+                  "body": "Откройте форму в предпросмотре Xcode. Введите имя, исправьте его и удалите целиком. Проверьте текст после каждого действия."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shared-name",
+          "title": "Передаём имя через @Binding",
+          "minutes": 11,
+          "parts": [
+            {
+              "id": "single-source",
+              "title": "Одно имя для двух представлений",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "Вынесем поле в отдельное представление `EditName`. Владельцем имени остаётся `ProfileEditor`. `EditName` берёт привязку и редактирует то же значение."
+                },
+                {
+                  "kind": "code",
+                  "title": "Общий источник данных",
+                  "body": "import SwiftUI\n\nstruct EditName: View {\n    @Binding var name: String\n\n    var body: some View {\n        TextField(\"Имя\", text: $name)\n    }\n}\n\nstruct ProfileEditor: View {\n    @State private var name = \"Мира\"\n\n    var body: some View {\n        Form {\n            EditName(name: $name)\n            Text(\"Профиль: \\(name)\")\n        }\n    }\n}\n"
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "owner",
+                    "kind": "choice",
+                    "title": "Кто хранит имя?",
+                    "prompt": "Где объявлено состояние, которое хранит текущее имя?",
+                    "options": [
+                      "В `ProfileEditor`",
+                      "В `EditName`",
+                      "В `Form`"
+                    ],
+                    "answer": 0,
+                    "explanation": "`ProfileEditor` объявляет `@State`. `EditName` принимает привязку к этому состоянию."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "binding-vs-value",
+              "title": "Значение и привязка",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "Обращение `name` даёт саму строку, например для `Text`. Обращение `$name` даёт привязку для элемента, который может изменить строку."
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "call-child",
+                    "kind": "choice",
+                    "title": "Вызов дочернего представления",
+                    "prompt": "Как вызвать `EditName` из `ProfileEditor`?",
+                    "options": [
+                      "`EditName(name: name)`",
+                      "`EditName(name: $name)`",
+                      "`EditName()`"
+                    ],
+                    "answer": 1,
+                    "explanation": "Параметр `EditName` принимает `Binding<String>`. Выражение `$name` даёт такую привязку."
+                  }
+                },
+                {
+                  "kind": "text",
+                  "body": "[Справка Apple по Binding](https://developer.apple.com/documentation/swiftui/binding) показывает, как представления делят один источник данных."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "validate-profile",
+          "title": "Проверяем имя перед сохранением",
+          "minutes": 9,
+          "parts": [
+            {
+              "id": "trim-input",
+              "title": "Убираем пробелы по краям",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "Разделим то, что печатает человек, и значение, которое сохраняем. `trimmingCharacters` убирает пробелы и переводы строк по краям имени, оставляя пробелы между словами."
+                },
+                {
+                  "kind": "code",
+                  "title": "Форма с проверкой имени",
+                  "body": "import Foundation\nimport SwiftUI\n\nstruct ValidatedProfileForm: View {\n    @State private var name = \"\"\n    @State private var savedName = \"\"\n\n    private var cleanName: String {\n        name.trimmingCharacters(in: .whitespacesAndNewlines)\n    }\n\n    var body: some View {\n        Form {\n            TextField(\"Имя\", text: $name)\n            Button(\"Сохранить\") { savedName = cleanName }\n                .disabled(cleanName.isEmpty)\n\n            if !savedName.isEmpty {\n                Text(\"Сохранено: \\(savedName)\")\n            }\n        }\n    }\n}"
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "trim-result",
+                    "kind": "choice",
+                    "title": "Какое имя сохранится?",
+                    "prompt": "Пользователь ввёл `\"  Анна Мария  \"`. Что запишет кнопка «Сохранить»?",
+                    "options": [
+                      "`\"  Анна Мария  \"`",
+                      "`\"Анна Мария\"`",
+                      "`\"АннаМария\"`"
+                    ],
+                    "answer": 1,
+                    "explanation": "В `savedName` попадает `cleanName`. Пробел между словами остаётся."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "disable-empty",
+              "title": "Отключаем кнопку для пустого имени",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "Кнопка проверяет `cleanName.isEmpty`. Если после очистки ничего не осталось, модификатор `.disabled` делает кнопку недоступной."
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "empty-save",
+                    "kind": "choice",
+                    "title": "Можно ли сохранить пробелы?",
+                    "prompt": "Поле содержит три пробела. Что произойдёт с кнопкой?",
+                    "options": [
+                      "Останется доступной",
+                      "Будет недоступна",
+                      "Исчезнет из формы"
+                    ],
+                    "answer": 1,
+                    "explanation": "После удаления пробелов строка пустая, поэтому `.disabled(true)` отключает кнопку."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "navigation-and-settings",
+      "title": "Навигация и настройки",
+      "lessons": [
+        {
+          "id": "settings-navigation",
+          "title": "Переход к настройкам",
+          "minutes": 10,
+          "parts": [
+            {
+              "id": "navigation-stack",
+              "title": "Оборачиваем профиль в NavigationStack",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "Главный экран остаётся корнем навигации. Пункт «Настройки» ведёт к отдельному представлению `WelcomeSettings`, которое добавим в следующем уроке."
+                },
+                {
+                  "kind": "code",
+                  "title": "Ссылка на экран настроек",
+                  "body": "import SwiftUI\n\nstruct ProfileHome: View {\n    var body: some View {\n        NavigationStack {\n            List {\n                NavigationLink(\"Настройки\") {\n                    WelcomeSettings()\n                }\n            }\n            .navigationTitle(\"Профиль\")\n        }\n    }\n}\n"
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "navigation-link",
+                    "kind": "choice",
+                    "title": "Что открывает настройки?",
+                    "prompt": "Какой элемент реагирует на нажатие пункта и открывает `WelcomeSettings`?",
+                    "options": [
+                      "`NavigationLink`",
+                      "`List`",
+                      "`.navigationTitle`"
+                    ],
+                    "answer": 0,
+                    "explanation": "`NavigationLink` связывает доступную пользователю строку «Настройки» с экраном назначения."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "back-stack",
+              "title": "Возврат к профилю",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "`NavigationStack` показывает открытые экраны поверх корневого. Когда пользователь нажимает системную кнопку «Назад», навигация снова показывает профиль."
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "back-destination",
+                    "kind": "choice",
+                    "title": "Куда вернётся пользователь?",
+                    "prompt": "Пользователь открыл настройки из профиля и нажал «Назад». Какой экран будет виден?",
+                    "options": [
+                      "Настройки",
+                      "Профиль",
+                      "Пустой экран"
+                    ],
+                    "answer": 1,
+                    "explanation": "Назад закрывает текущий экран. Профиль остаётся корнем стека."
+                  }
+                },
+                {
+                  "kind": "text",
+                  "body": "[Справка Apple по NavigationStack](https://developer.apple.com/documentation/swiftui/navigationstack) содержит примеры ссылок и стека переходов."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stored-welcome",
+          "title": "Сохраняем настройку приветствия",
+          "minutes": 12,
+          "parts": [
+            {
+              "id": "stored-toggle",
+              "title": "Переключатель и сохранённое значение",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "Пользователь может отключить приветствие. Для такого простого предпочтения подходит `@AppStorage`. Значение сохраняется под ключом `profile.showWelcome`, а переключатель редактирует его через `$showWelcome`."
+                },
+                {
+                  "kind": "code",
+                  "title": "Экран настроек",
+                  "body": "import SwiftUI\n\nstruct WelcomeSettings: View {\n    @AppStorage(\"profile.showWelcome\") private var showWelcome = true\n\n    var body: some View {\n        Form {\n            Toggle(\"Показывать приветствие\", isOn: $showWelcome)\n            if showWelcome {\n                Text(\"Рады вас видеть!\")\n            }\n        }\n        .navigationTitle(\"Настройки\")\n    }\n}\n"
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "storage-key",
+                    "kind": "choice",
+                    "title": "У каких данных один ключ?",
+                    "prompt": "Что произойдёт, если в другом представлении прочитать тот же ключ `profile.showWelcome` с тем же типом?",
+                    "options": [
+                      "Откроется новое независимое значение",
+                      "Можно будет прочитать то же сохранённое предпочтение",
+                      "Изменится заголовок профиля"
+                    ],
+                    "answer": 1,
+                    "explanation": "Оба объявления обращаются к одному ключу в одном хранилище."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "check-relaunch",
+              "title": "Проверяем после перезапуска",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "Соберите `ProfileHome` и `WelcomeSettings` в одном проекте SwiftUI. Откройте настройки, отключите приветствие, затем остановите и снова запустите приложение на том же симуляторе."
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "relaunch",
+                    "kind": "choice",
+                    "title": "Что будет после перезапуска?",
+                    "prompt": "Данные приложения сохранились. В каком положении должен быть переключатель после нового запуска?",
+                    "options": [
+                      "Включён",
+                      "Выключен",
+                      "Оба положения верны"
+                    ],
+                    "answer": 1,
+                    "explanation": "`@AppStorage` читает сохранённое значение. `true` используется при первом запуске, пока значения нет."
+                  }
+                },
+                {
+                  "kind": "text",
+                  "body": "[Справка Apple по AppStorage](https://developer.apple.com/documentation/swiftui/appstorage) описывает связь значения с локальными настройками."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "show-profile-greeting",
+          "title": "Используем настройку на экране профиля",
+          "minutes": 8,
+          "parts": [
+            {
+              "id": "read-setting",
+              "title": "Читаем сохранённое предпочтение",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "Настройки уже записывают значение под ключом `profile.showWelcome`. Добавим на экран профиля представление, которое читает этот же ключ."
+                },
+                {
+                  "kind": "code",
+                  "title": "Приветствие в профиле",
+                  "body": "import SwiftUI\n\nstruct ProfileGreeting: View {\n    @AppStorage(\"profile.showWelcome\") private var showWelcome = true\n    let name: String\n\n    var body: some View {\n        if showWelcome {\n            Text(\"Привет, \\(name)!\")\n        }\n    }\n}"
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "same-key",
+                    "kind": "choice",
+                    "title": "Какие объявления связаны?",
+                    "prompt": "Какой ключ нужно указать в профиле, чтобы он читал настройку переключателя?",
+                    "options": [
+                      "`profile.greeting`",
+                      "`profile.showWelcome`",
+                      "`showWelcome`"
+                    ],
+                    "answer": 1,
+                    "explanation": "Имя свойства можно выбрать свободно. Общим должен быть ключ, который передан в `@AppStorage`."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "verify-greeting",
+              "title": "Проверяем оба состояния",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "Разместите `ProfileGreeting(name: \"Мира\")` внутри `List` в `ProfileHome`. Откройте настройки, отключите приветствие и вернитесь к профилю. Затем включите его снова."
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "greeting-off",
+                    "kind": "choice",
+                    "title": "Что останется на экране при выключении?",
+                    "prompt": "Переключатель выключен. Что отобразит условный блок `ProfileGreeting`?",
+                    "options": [
+                      "Строку «Привет, Мира!»",
+                      "Пустой условный блок",
+                      "Строку «Настройки»"
+                    ],
+                    "answer": 1,
+                    "explanation": "Текст появляется только при `showWelcome == true`. Другие элементы профиля продолжают отображаться."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "habit-list",
+      "title": "Список привычек",
+      "lessons": [
+        {
+          "id": "habit-list-basics",
+          "title": "Показываем список привычек",
+          "minutes": 10,
+          "parts": [
+            {
+              "id": "model-and-list",
+              "title": "Модель строки и список",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "Навык работы с состоянием пригодится для списка привычек. Храним привычки в массиве и строим строку из каждой записи. Для устойчивой идентичности у каждой привычки есть свой `id`."
+                },
+                {
+                  "kind": "code",
+                  "title": "Модель и строки списка",
+                  "body": "import Foundation\nimport SwiftUI\n\nstruct Habit: Identifiable {\n    let id = UUID()\n    let title: String\n}\n\nstruct HabitList: View {\n    @State private var habits = [\n        Habit(title: \"Пить воду\"),\n        Habit(title: \"Читать десять минут\")\n    ]\n\n    var body: some View {\n        List(habits) { habit in\n            Text(habit.title)\n        }\n    }\n}"
+                },
+                {
+                  "kind": "image",
+                  "image": {
+                    "source": "data:image/png;base64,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",
+                    "alt": "Экран «Привычки» с двумя строками: «Пить воду» и «Читать десять минут».",
+                    "caption": "Две записи массива превращаются в две строки списка."
+                  }
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "list-title",
+                    "kind": "choice",
+                    "title": "Что увидит пользователь?",
+                    "prompt": "Какие строки будут видны при первом открытии списка?",
+                    "options": [
+                      "«Пить воду» и «Читать десять минут»",
+                      "Идентификаторы двух записей",
+                      "Пустой список"
+                    ],
+                    "answer": 0,
+                    "explanation": "Замыкание списка передаёт `habit.title` в `Text`. Идентификатор используется для различения строк."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "stable-identity",
+              "title": "Почему строкам нужен идентификатор",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "Две привычки могут называться одинаково. Создаём отдельный UUID один раз при добавлении каждой записи, и SwiftUI сможет различать строки."
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "duplicate-title",
+                    "kind": "choice",
+                    "title": "Могут ли совпасть названия?",
+                    "prompt": "У двух привычек одинаковый заголовок и разные `id`. Может ли список показать обе?",
+                    "options": [
+                      "Да, это разные элементы списка",
+                      "Нет, название обязано быть уникальным",
+                      "Только если скрыть заголовки"
+                    ],
+                    "answer": 0,
+                    "explanation": "Для этого списка идентичность задаёт `Habit.id`, а заголовок служит текстом строки."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "add-habit",
+          "title": "Добавляем привычку из поля ввода",
+          "minutes": 11,
+          "parts": [
+            {
+              "id": "new-row",
+              "title": "Создаём запись по нажатию",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "Добавим поле и кнопку над строками. Поле обновляет черновик `draft`. Кнопка собирает из него новую запись и добавляет её в массив."
+                },
+                {
+                  "kind": "code",
+                  "title": "Редактируемый список",
+                  "body": "import Foundation\nimport SwiftUI\n\nstruct EditableHabits: View {\n    @State private var habits: [Habit] = []\n    @State private var draft = \"\"\n\n    private var newTitle: String {\n        draft.trimmingCharacters(in: .whitespacesAndNewlines)\n    }\n\n    var body: some View {\n        List {\n            TextField(\"Новая привычка\", text: $draft)\n            Button(\"Добавить\") {\n                habits.append(Habit(title: newTitle))\n                draft = \"\"\n            }\n            .disabled(newTitle.isEmpty)\n\n            ForEach(habits) { habit in\n                Text(habit.title)\n            }\n        }\n    }\n}"
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "append",
+                    "kind": "choice",
+                    "title": "Какая команда добавляет строку?",
+                    "prompt": "Что меняет сам массив привычек?",
+                    "options": [
+                      "`draft = \"\"`",
+                      "`habits.append(Habit(title: newTitle))`",
+                      "`Text(habit.title)`"
+                    ],
+                    "answer": 1,
+                    "explanation": "`append` дописывает элемент в массив. SwiftUI обновляет строки, поскольку массив лежит в `@State`."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "check-input",
+              "title": "Проверяем сценарий добавления",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "В Xcode используйте `Habit` из предыдущего урока и `EditableHabits`. Попробуйте пустой ввод, пробелы и обычное название. Проверьте, когда кнопка доступна."
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "draft-reset",
+                    "kind": "choice",
+                    "title": "Что произойдёт после добавления?",
+                    "prompt": "Пользователь ввёл «Гулять» и нажал «Добавить». Как изменится поле и список?",
+                    "options": [
+                      "Поле очистится, строка «Гулять» появится",
+                      "Поле сохранит «Гулять», список не изменится",
+                      "Поле и список очистятся"
+                    ],
+                    "answer": 0,
+                    "explanation": "Обработчик сначала добавляет привычку, а затем очищает черновик."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "swift-habit-name-practice",
+          "title": "Практика Swift: проверяем название привычки",
+          "minutes": 10,
+          "parts": [
+            {
+              "id": "normalize-habit-name",
+              "title": "Подготовьте название для списка",
+              "blocks": [
+                {
+                  "kind": "text",
+                  "body": "Отработаем правило добавления привычки в небольшой консольной задаче. `readLine()` читает строку, а `print(...)` выводит результат."
+                },
+                {
+                  "kind": "exercise",
+                  "exercise": {
+                    "id": "normalize-name-with-swift",
+                    "kind": "code",
+                    "title": "Очистите название привычки",
+                    "prompt": "Прочитайте одну строку и удалите пробельные символы по краям. Оставьте пробелы внутри названия. Выведите очищенное название. Если строка пуста после очистки или ввод отсутствует, выведите ровно `Пустое название`.",
+                    "runtime": "swift",
+                    "starterCode": "import Foundation\n\nlet rawName = readLine() ?? \"\"\n\n// Очистите название и выведите результат.\n",
+                    "tests": [
+                      {
+                        "input": "  Пить воду  ",
+                        "output": "Пить воду"
+                      },
+                      {
+                        "input": "Читать  десять минут",
+                        "output": "Читать  десять минут"
+                      },
+                      {
+                        "input": " \t ",
+                        "output": "Пустое название"
+                      },
+                      {
+                        "input": "",
+                        "output": "Пустое название"
+                      }
+                    ],
+                    "hint": "Используйте trimmingCharacters(in: .whitespacesAndNewlines), а затем проверьте isEmpty."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
